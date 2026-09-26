@@ -13,6 +13,7 @@ import '../../auth/bloc/auth_bloc.dart';
 import '../../auth/bloc/auth_state.dart';
 import '../../orders/bloc/orders_cubit.dart';
 import '../../vendor/data/vendor_repository.dart';
+import '../../../core/services/app_update_service.dart';
 
 /// A single item on the vendor's "today" schedule strip.
 class ScheduleItem {
@@ -60,6 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
     VendorRepository().getMe().then((v) {
       if (mounted && v != null) setState(() => _vendor = v);
     }).catchError((_) {});
+    AppUpdateService.checkForUpdate();
   }
 
   @override
