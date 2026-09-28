@@ -43,6 +43,8 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>Planovar uses the camera to take photos for your listings and profile, and for in-app video calls.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Planovar uses your location to show nearby clients and set your service area.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Planovar uses your location to auto-fill your city when setting up your vendor profile.</string>
 	<key>NSMicrophoneUsageDescription</key>
