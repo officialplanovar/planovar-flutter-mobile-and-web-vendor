@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/api/api_error.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -425,7 +426,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(
-          content: Text(e.toString().replaceFirst('Exception: ', '')),
+          content: Text(humanizeError(e)),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -450,7 +451,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       if (!mounted) return;
       messenger.showSnackBar(
         SnackBar(
-          content: Text(e.toString().replaceFirst('Exception: ', '')),
+          content: Text(humanizeError(e)),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -1270,7 +1271,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       context.pop();
     } catch (e) {
       if (!mounted) return;
-      err(e.toString().replaceFirst('Exception: ', ''));
+      err(humanizeError(e));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -2059,7 +2060,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(SnackBar(
-        content: Text(e.toString().replaceFirst('Exception: ', ''),
+        content: Text(humanizeError(e),
             style: GoogleFonts.urbanist(fontSize: 14)),
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.error,
@@ -2076,7 +2077,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(SnackBar(
-        content: Text(e.toString().replaceFirst('Exception: ', ''),
+        content: Text(humanizeError(e),
             style: GoogleFonts.urbanist(fontSize: 14)),
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.error,
@@ -2547,7 +2548,7 @@ class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString().replaceFirst('Exception: ', '');
+        _error = humanizeError(e);
         _loading = false;
       });
     }
@@ -2615,7 +2616,7 @@ class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+          SnackBar(content: Text(humanizeError(e))),
         );
       }
     } finally {

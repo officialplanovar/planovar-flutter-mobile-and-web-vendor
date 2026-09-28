@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import '../../../core/api/api_client.dart';
+import '../../../core/api/api_error.dart';
 import '../../../shared/models/subscription_plan_model.dart';
 
 class SubscriptionRepository {
@@ -82,13 +83,11 @@ class SubscriptionRepository {
     _ensureOk(res);
   }
 
+  // Throws a friendly [ApiException] on non-2xx; backend 4xx messages (e.g.
+  // 'active subscription', matched in setup_cubit) are preserved verbatim.
   void _ensureOk(Response res) {
     final code = res.statusCode ?? 0;
     if (code >= 200 && code < 300) return;
-    final data = res.data;
-    final msg = (data is Map && data['message'] != null)
-        ? data['message'].toString()
-        : 'Request failed ($code)';
-    throw Exception(msg);
+    throw apiExceptionFromResponse(res);
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/api/api_error.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
@@ -216,7 +217,7 @@ class _TwoFAIntroScreenState extends State<TwoFAIntroScreen> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(SnackBar(
-        content: Text(e.toString().replaceFirst('Exception: ', '')),
+        content: Text(humanizeError(e)),
         backgroundColor: AppColors.error,
       ));
     } finally {
@@ -575,7 +576,7 @@ class _TwoFAConfirmScreenState extends State<TwoFAConfirmScreen> {
     } catch (e) {
       if (!mounted) return;
       messenger.showSnackBar(SnackBar(
-        content: Text(e.toString().replaceFirst('Exception: ', '')),
+        content: Text(humanizeError(e)),
         backgroundColor: AppColors.error,
       ));
     } finally {

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/api/api_error.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -309,7 +310,7 @@ class _CancelOrderScreenState extends State<CancelOrderScreen> {
                 } catch (e) {
                   messenger.showSnackBar(
                     SnackBar(
-                      content: Text(e.toString().replaceFirst('Exception: ', '')),
+                      content: Text(humanizeError(e)),
                       behavior: SnackBarBehavior.floating,
                     ),
                   );

@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import '../../../core/api/api_client.dart';
+import '../../../core/api/api_error.dart';
 import '../../../shared/models/vendor_model.dart';
 
 class VendorRepository {
@@ -81,10 +82,6 @@ class VendorRepository {
   void _ensureOk(Response res) {
     final code = res.statusCode ?? 0;
     if (code >= 200 && code < 300) return;
-    final data = res.data;
-    final msg = (data is Map && data['message'] != null)
-        ? data['message'].toString()
-        : 'Request failed ($code)';
-    throw Exception(msg);
+    throw apiExceptionFromResponse(res);
   }
 }

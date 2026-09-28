@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/api/api_error.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/app_colors.dart';
@@ -133,7 +134,7 @@ class _CreateQuoteScreenState extends State<CreateQuoteScreen> {
       } catch (e) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+          SnackBar(content: Text(humanizeError(e))),
         );
       } finally {
         if (mounted) setState(() => _sending = false);
@@ -162,7 +163,7 @@ class _CreateQuoteScreenState extends State<CreateQuoteScreen> {
       } catch (e) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+          SnackBar(content: Text(humanizeError(e))),
         );
       } finally {
         if (mounted) setState(() => _sending = false);
@@ -199,7 +200,7 @@ class _CreateQuoteScreenState extends State<CreateQuoteScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
+        SnackBar(content: Text(humanizeError(e))),
       );
     } finally {
       if (mounted) setState(() => _sending = false);

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import '../../../core/api/api_error.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/models/order_model.dart';
 import '../../../shared/models/tracking_order_model.dart';
@@ -64,7 +65,7 @@ class OrdersCubit extends Cubit<OrdersState> {
     } catch (e) {
       emit(state.copyWith(
         status: OrdersStatus.error,
-        error: e.toString().replaceFirst('Exception: ', ''),
+        error: humanizeError(e),
       ));
     }
   }

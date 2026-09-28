@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import '../../../core/api/api_error.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../shared/models/listing_model.dart';
 import '../data/listings_repository.dart';
@@ -46,7 +47,7 @@ class ListingsCubit extends Cubit<ListingsState> {
     } catch (e) {
       emit(state.copyWith(
         status: ListingsStatus.error,
-        error: e.toString().replaceFirst('Exception: ', ''),
+        error: humanizeError(e),
       ));
     }
   }

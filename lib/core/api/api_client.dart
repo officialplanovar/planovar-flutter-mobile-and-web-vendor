@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import '../constants/app_constants.dart';
+import 'api_error.dart';
 import 'token_store.dart';
 
 /// Shared Dio client for the Planovar API.
@@ -30,6 +31,30 @@ class ApiClient {
                 options.headers['Authorization'] = 'Bearer $token';
               }
               handler.next(options);
+            },
+          ),
+        );
+
+    // Humanize transport-level failures (timeouts, no network, 5xx) so the
+    // message that reaches the UI is user-friendly. 4xx do not arrive here —
+    // `validateStatus` lets them through as ordinary responses, where the
+    // repositories' `ensureOk`/`_ensureOk` helpers surface backend messages.
+    this.dio.interceptors.add(
+          InterceptorsWrapper(
+            onError: (err, handler) {
+              final friendly = humanizeError(err);
+              handler.next(
+                DioException(
+                  requestOptions: err.requestOptions,
+                  response: err.response,
+                  type: err.type,
+                  error: ApiException(
+                    friendly,
+                    statusCode: err.response?.statusCode,
+                  ),
+                  message: friendly,
+                ),
+              );
             },
           ),
         );

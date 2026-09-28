@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/api/api_error.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
@@ -96,9 +97,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                           setSheet(() => sending = false);
                           if (ctx.mounted) {
                             ScaffoldMessenger.of(ctx).showSnackBar(SnackBar(
-                                content: Text(e
-                                    .toString()
-                                    .replaceFirst('Exception: ', ''))));
+                                content: Text(humanizeError(e))));
                           }
                         }
                       },

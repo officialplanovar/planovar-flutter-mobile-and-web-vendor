@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/api/api_error.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -1281,7 +1282,7 @@ class _EditListingScreenState extends State<EditListingScreen> {
                   messenger.showSnackBar(
                     SnackBar(
                       content:
-                          Text(e.toString().replaceFirst('Exception: ', '')),
+                          Text(humanizeError(e)),
                     ),
                   );
                 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/api/api_error.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -49,7 +50,7 @@ class ListingDetailScreen extends StatelessWidget {
           } catch (e) {
             messenger.showSnackBar(
               SnackBar(
-                content: Text(e.toString().replaceFirst('Exception: ', '')),
+                content: Text(humanizeError(e)),
               ),
             );
           }
@@ -80,7 +81,7 @@ class ListingDetailScreen extends StatelessWidget {
           } catch (e) {
             messenger.showSnackBar(
               SnackBar(
-                content: Text(e.toString().replaceFirst('Exception: ', '')),
+                content: Text(humanizeError(e)),
               ),
             );
           }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/api/api_error.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:go_router/go_router.dart';
@@ -351,7 +352,7 @@ class _SetupProfileScreenState extends State<SetupProfileScreen> {
       });
     } catch (e) {
       if (mounted) setState(() => _uploadingLogo = false);
-      _toast(e.toString().replaceFirst('Exception: ', ''));
+      _toast(humanizeError(e));
     }
   }
 
@@ -384,7 +385,7 @@ class _SetupProfileScreenState extends State<SetupProfileScreen> {
       });
     } catch (e) {
       if (mounted) setState(() => _uploadingProof = false);
-      _toast(e.toString().replaceFirst('Exception: ', ''));
+      _toast(humanizeError(e));
     }
   }
 
@@ -1267,7 +1268,7 @@ class _SetupKycScreenState extends State<SetupKycScreen> {
           _uploadingCac = false;
         });
       }
-      _toast(e.toString().replaceFirst('Exception: ', ''));
+      _toast(humanizeError(e));
     }
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/api/api_error.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -407,7 +408,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       await _load();
       _snack(t.convRentalCompleted);
     } catch (e) {
-      _snack(e.toString().replaceFirst('Exception: ', ''));
+      _snack(humanizeError(e));
     }
   }
 
@@ -445,7 +446,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       await _load();
       _snack(t.convUpdatePosted);
     } catch (e) {
-      _snack(e.toString().replaceFirst('Exception: ', ''));
+      _snack(humanizeError(e));
     }
   }
 
@@ -477,7 +478,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       await _load();
       _snack(t.convMarkedDelivered);
     } catch (e) {
-      _snack(e.toString().replaceFirst('Exception: ', ''));
+      _snack(humanizeError(e));
     }
   }
 
@@ -518,7 +519,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       await _load();
       _snack(t.convOrderAccepted);
     } catch (e) {
-      _snack(e.toString().replaceFirst('Exception: ', ''));
+      _snack(humanizeError(e));
     }
   }
 
@@ -529,7 +530,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       await _load();
       _snack(t.convOrderDeclined);
     } catch (e) {
-      _snack(e.toString().replaceFirst('Exception: ', ''));
+      _snack(humanizeError(e));
     }
   }
 
