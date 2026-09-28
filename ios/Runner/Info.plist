@@ -41,10 +41,14 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Planovar uses the camera to take photos for your listings and profile, and for in-app video calls.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Planovar uses your location to auto-fill your city when setting up your vendor profile.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Planovar needs the microphone for in-app voice calls.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Planovar needs access to your photos to upload images for your listings, profile, and verification documents.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
