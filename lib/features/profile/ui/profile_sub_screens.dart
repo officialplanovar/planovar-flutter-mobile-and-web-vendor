@@ -5,12 +5,14 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/theme_cubit.dart';
 import '../../../shared/models/subscription_plan_model.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/network_image_widget.dart';
+import '../../../core/services/iap_service.dart';
 import '../../../core/services/upload_service.dart';
 import '../../../shared/widgets/plan_card.dart';
 import '../../auth/bloc/auth_bloc.dart';
@@ -2510,6 +2512,7 @@ class SubscriptionPlanScreen extends StatefulWidget {
 class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
   static const _callbackUrl = 'https://planovar.app/payment/complete';
   final _repo = SubscriptionRepository();
+  final _iap = IapService();
 
   List<SubscriptionPlanModel> _plans = [];
   String? _currentTier;
@@ -2518,11 +2521,60 @@ class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
   String? _error;
   String? _busyTier;
   bool _yearly = false;
+  bool _iapSupported = false; // mobile store billing available
+  SubscriptionPlanModel? _pendingIapPlan; // plan being purchased via the store
 
   @override
   void initState() {
     super.initState();
     _load();
+    // Mobile only: purchases resolve asynchronously on the store stream.
+    _iap.start(
+      onSuccess: (_) async {
+        final plan = _pendingIapPlan;
+        if (!mounted) return;
+        await _load();
+        if (!mounted) return;
+        setState(() {
+          _busyTier = null;
+          _pendingIapPlan = null;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)
+                .psPaymentConfirmed(plan?.name ?? '')),
+          ),
+        );
+      },
+      onError: (message) {
+        if (!mounted) return;
+        setState(() {
+          _busyTier = null;
+          _pendingIapPlan = null;
+        });
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(message)));
+      },
+      onCanceled: () {
+        if (!mounted) return;
+        setState(() {
+          _busyTier = null;
+          _pendingIapPlan = null;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).psPaymentCancelled)),
+        );
+      },
+    );
+    _iap.isSupported().then((v) {
+      if (mounted) setState(() => _iapSupported = v);
+    });
+  }
+
+  @override
+  void dispose() {
+    _iap.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -2556,6 +2608,33 @@ class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
 
   Future<void> _changeTo(SubscriptionPlanModel plan) async {
     final t = AppLocalizations.of(context);
+    final cycle = _yearly ? 'YEARLY' : 'MONTHLY';
+
+    // Mobile + paid plan → charge through the native store. Basic (free) stays
+    // on the immediate, no-payment changePlan path below.
+    if (!plan.isFree &&
+        _iapSupported &&
+        IapService.productIdFor(plan.tier, cycle) != null) {
+      setState(() {
+        _busyTier = plan.tier;
+        _pendingIapPlan = plan;
+      });
+      try {
+        await _iap.buy(plan.tier, cycle);
+        // Result (success/error/cancel) arrives via the store stream callbacks.
+      } catch (e) {
+        if (mounted) {
+          setState(() {
+            _busyTier = null;
+            _pendingIapPlan = null;
+          });
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(humanizeError(e))));
+        }
+      }
+      return;
+    }
+
     setState(() => _busyTier = plan.tier);
     try {
       final res = await _repo.changePlan(
@@ -2677,12 +2756,59 @@ class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
                           ),
                           const SizedBox(height: 20),
                           ..._plans.map(_buildPlanCard),
+                          if (_iapSupported) _buildStoreActions(context),
                         ],
                       ),
           ),
         ],
       ),
     );
+  }
+
+  /// Mobile-only store links: restore prior purchases and open the platform's
+  /// manage-subscription page.
+  Widget _buildStoreActions(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return Column(
+      children: [
+        const SizedBox(height: 4),
+        TextButton.icon(
+          onPressed: _restorePurchases,
+          icon: const Icon(Icons.restore_rounded, size: 18),
+          label: Text(
+            t.psRestorePurchases,
+            style: GoogleFonts.urbanist(fontWeight: FontWeight.w600),
+          ),
+        ),
+        TextButton.icon(
+          onPressed: _openManageSubscription,
+          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+          label: Text(
+            t.psManageSubscription,
+            style: GoogleFonts.urbanist(fontWeight: FontWeight.w600),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _restorePurchases() async {
+    try {
+      await _iap.restorePurchases();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(humanizeError(e))));
+      }
+    }
+  }
+
+  Future<void> _openManageSubscription() async {
+    final url = IapService.manageSubscriptionsUrl;
+    if (url == null) return;
+    try {
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (_) {/* ignore — nothing actionable to show */}
   }
 
   Widget _buildPlanCard(SubscriptionPlanModel plan) {

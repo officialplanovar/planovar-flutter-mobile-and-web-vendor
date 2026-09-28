@@ -63,6 +63,7 @@ class SetupCubit extends Cubit<SetupState> {
   String country = '';
   String? city;
   String? planId;
+  String? planTier; // BASIC | PREMIUM | GOLD — needed for the mobile IAP product id
   String billingCycle = 'MONTHLY';
   String? ninUrl; // government-ID document URL
   String? cacUrl; // business-registration document URL
@@ -105,7 +106,10 @@ class SetupCubit extends Cubit<SetupState> {
             : 'BOTH';
   }
 
-  void setPlan(String? planId) => this.planId = planId;
+  void setPlan(String? planId, {String? tier}) {
+    this.planId = planId;
+    planTier = tier;
+  }
 
   void setBillingCycle(String cycle) => billingCycle = cycle;
 

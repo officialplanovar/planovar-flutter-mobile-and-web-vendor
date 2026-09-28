@@ -3790,6 +3790,18 @@ abstract class AppLocalizations {
   /// **'Payment cancelled — your plan is unchanged'**
   String get psPaymentCancelled;
 
+  /// No description provided for @psRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get psRestorePurchases;
+
+  /// No description provided for @psManageSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get psManageSubscription;
+
   /// No description provided for @psPaymentConfirmed.
   ///
   /// In en, this message translates to:

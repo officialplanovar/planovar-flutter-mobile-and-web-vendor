@@ -1990,6 +1990,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get psPaymentCancelled => 'Payment cancelled — your plan is unchanged';
 
   @override
+  String get psRestorePurchases => 'Restore purchases';
+
+  @override
+  String get psManageSubscription => 'Manage subscription';
+
+  @override
   String psPaymentConfirmed(String name) {
     return 'Payment confirmed — you are now on the $name plan';
   }

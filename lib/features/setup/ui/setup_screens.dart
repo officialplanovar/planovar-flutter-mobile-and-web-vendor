@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/responsive/responsive.dart';
 import '../../../core/router/app_routes.dart';
+import '../../../core/services/iap_service.dart';
 import '../../../core/services/upload_service.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_button.dart';
@@ -1106,7 +1107,7 @@ class _SetupPlanScreenState extends State<SetupPlanScreen> {
 
   // Plan selection is carried in SetupCubit; subscribe runs at submit (KYC step).
   void _selectPlan(SubscriptionPlanModel plan) {
-    context.read<SetupCubit>().setPlan(plan.id);
+    context.read<SetupCubit>().setPlan(plan.id, tier: plan.tier);
     context.push(AppRoutes.setupKyc);
   }
 
@@ -1215,12 +1216,51 @@ class SetupKycScreen extends StatefulWidget {
 
 class _SetupKycScreenState extends State<SetupKycScreen> {
   final _uploads = UploadService();
+  final _iap = IapService();
+  bool _iapSupported = false;
+  bool _iapInFlight = false; // a store purchase is being processed
 
   String? _ninUrl, _ninName;
   bool _uploadingNin = false;
   String? _cacUrl, _cacName;
   bool _uploadingCac = false;
   String _idType = 'national_id'; // passport | national_id | drivers_license
+
+  @override
+  void initState() {
+    super.initState();
+    // Mobile only: prepare the store purchase listener. On success the backend
+    // has already activated the plan, so we simply finish the setup wizard —
+    // the same terminal step the web checkout reaches.
+    _iap.start(
+      onSuccess: (_) => _finishSetupAfterPurchase(),
+      onError: (message) {
+        if (mounted && _iapInFlight) _toast(message);
+        _finishSetupAfterPurchase();
+      },
+      onCanceled: () {
+        if (mounted && _iapInFlight) {
+          _toast(AppLocalizations.of(context).setupPaymentNotCompleted);
+        }
+        _finishSetupAfterPurchase();
+      },
+    );
+    _iap.isSupported().then((v) {
+      if (mounted) setState(() => _iapSupported = v);
+    });
+  }
+
+  @override
+  void dispose() {
+    _iap.dispose();
+    super.dispose();
+  }
+
+  void _finishSetupAfterPurchase() {
+    if (!mounted || !_iapInFlight) return;
+    _iapInFlight = false;
+    context.go(AppRoutes.setupSuccess);
+  }
 
   void _toast(String message) {
     if (!mounted) return;
@@ -1354,11 +1394,33 @@ class _SetupKycScreenState extends State<SetupKycScreen> {
         child: BlocConsumer<SetupCubit, SetupState>(
           listener: (context, state) async {
             if (state.status == SetupStatus.success) {
-              // Paid plans return a Paystack checkout URL — collect payment in an
-              // in-app WebView before finishing. (Basic returns none.)
+              // Paid plans require payment collection before finishing. (Basic
+              // returns no checkout URL and falls straight through to success.)
               final url = state.checkoutUrl;
               final payRef = state.paymentReference;
-              if (url != null && url.isNotEmpty && payRef != null) {
+              final isPaid = url != null && url.isNotEmpty && payRef != null;
+
+              // Mobile: charge through the native store instead of the Paystack
+              // web checkout. On any terminal outcome the IAP callbacks finish
+              // the wizard (see initState), so return without navigating here.
+              final cubit = context.read<SetupCubit>();
+              final tier = cubit.planTier;
+              if (isPaid &&
+                  _iapSupported &&
+                  tier != null &&
+                  IapService.productIdFor(tier, cubit.billingCycle) != null) {
+                _iapInFlight = true;
+                try {
+                  await _iap.buy(tier, cubit.billingCycle);
+                } catch (e) {
+                  if (mounted) _toast(humanizeError(e));
+                  _finishSetupAfterPurchase();
+                }
+                return;
+              }
+
+              // Web/desktop: collect payment via the hosted Paystack checkout.
+              if (isPaid) {
                 final reference = await Navigator.of(context).push<String>(
                   MaterialPageRoute(
                     builder: (_) => PaymentCheckoutScreen(

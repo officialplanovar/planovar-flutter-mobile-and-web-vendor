@@ -912,6 +912,8 @@
     }
   },
   "psPaymentCancelled": "Pago cancelado: tu plan no ha cambiado",
+  "psRestorePurchases": "Restaurar compras",
+  "psManageSubscription": "Gestionar suscripción",
   "psPaymentConfirmed": "Pago confirmado: ahora tienes el plan {name}",
   "@psPaymentConfirmed": {
     "placeholders": {

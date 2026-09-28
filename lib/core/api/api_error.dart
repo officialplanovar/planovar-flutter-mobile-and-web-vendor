@@ -1,8 +1,12 @@
-import 'dart:io' show SocketException;
-
 import 'package:dio/dio.dart';
 
 import 'api_utils.dart' show friendlyApiMessage;
+
+/// Web-safe socket-error detection (avoids importing `dart:io`, which breaks
+/// `flutter build web`). On web there is no `SocketException`, so this is false
+/// and Dio's `connectionError` covers connectivity failures instead.
+bool _isSocketError(Object? e) =>
+    e != null && e.runtimeType.toString() == 'SocketException';
 
 /// A user-facing error. Its [toString] returns [message] with no technical
 /// prefix, so display sites that do `e.toString()` (or
@@ -48,7 +52,7 @@ String humanizeError(Object? error) {
 
   if (error is DioException) return _humanizeDio(error);
 
-  if (error is SocketException) return _noInternet;
+  if (_isSocketError(error)) return _noInternet;
 
   // Some code paths rethrow a plain Exception whose text may already be a
   // friendly ApiException message, or may be technical. Strip prefixes and
@@ -75,7 +79,7 @@ String _humanizeDio(DioException e) {
       final code = e.response?.statusCode ?? 0;
       return messageForStatus(code, _backendMessage(e.response?.data));
     case DioExceptionType.unknown:
-      if (e.error is SocketException) return _noInternet;
+      if (_isSocketError(e.error)) return _noInternet;
       return _generic;
   }
 }

@@ -2017,6 +2017,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Paiement annulé — votre forfait est inchangé';
 
   @override
+  String get psRestorePurchases => 'Restaurer les achats';
+
+  @override
+  String get psManageSubscription => 'Gérer l\'abonnement';
+
+  @override
   String psPaymentConfirmed(String name) {
     return 'Paiement confirmé — vous êtes maintenant sur le forfait $name';
   }

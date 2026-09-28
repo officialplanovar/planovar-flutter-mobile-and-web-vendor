@@ -912,6 +912,8 @@
     }
   },
   "psPaymentCancelled": "Payment cancelled — your plan is unchanged",
+  "psRestorePurchases": "Restore purchases",
+  "psManageSubscription": "Manage subscription",
   "psPaymentConfirmed": "Payment confirmed — you are now on the {name} plan",
   "@psPaymentConfirmed": {
     "placeholders": {

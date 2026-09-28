@@ -78,6 +78,30 @@ class SubscriptionRepository {
     return Map<String, dynamic>.from(res.data as Map);
   }
 
+  /// Server-side verification of a native store (Apple App Store / Google Play)
+  /// in-app purchase. The backend validates [purchaseToken] with the store,
+  /// then activates the matching subscription. Used by [IapService] on mobile.
+  ///
+  /// [platform] is `'apple'` or `'google'`; [productId] is the store product id
+  /// (e.g. `premium_monthly`); [purchaseToken] is the platform verification data
+  /// (App Store JWS / Play purchase token).
+  Future<Map<String, dynamic>> verifyIap({
+    required String platform,
+    required String productId,
+    required String purchaseToken,
+  }) async {
+    final res = await _api.dio.post(
+      '/subscriptions/iap/verify',
+      data: {
+        'platform': platform,
+        'productId': productId,
+        'purchaseToken': purchaseToken,
+      },
+    );
+    _ensureOk(res);
+    return Map<String, dynamic>.from(res.data as Map);
+  }
+
   Future<void> cancel() async {
     final res = await _api.dio.post('/subscriptions/cancel');
     _ensureOk(res);
