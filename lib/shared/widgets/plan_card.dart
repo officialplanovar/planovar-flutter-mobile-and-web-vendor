@@ -10,6 +10,7 @@ enum PlanStyle { basic, popular, gold }
 /// Pass [isCurrent] on the upgrade screen to badge + disable the active plan,
 /// and [loading] to spin the CTA while a switch is in flight.
 class PlanCard extends StatelessWidget {
+  final String? icon; // optional tier emoji (⭐ Premium / 👑 Gold)
   final String name;
   final String amount; // "Free" | "$19.99" | "₦32,000"
   final String period; // "/ month" | "/ year"
@@ -23,6 +24,7 @@ class PlanCard extends StatelessWidget {
 
   const PlanCard({
     super.key,
+    this.icon,
     required this.name,
     required this.amount,
     required this.period,
@@ -74,7 +76,7 @@ class PlanCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      name,
+                      icon != null ? '$icon  $name' : name,
                       style: GoogleFonts.urbanist(
                         fontSize: 19,
                         fontWeight: FontWeight.w700,

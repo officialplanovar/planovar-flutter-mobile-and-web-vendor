@@ -1164,6 +1164,11 @@ class _SetupPlanScreenState extends State<SetupPlanScreen> {
                     children: [
                       for (final plan in plans) ...[
                         PlanCard(
+                          icon: plan.tier == 'GOLD'
+                              ? '👑'
+                              : plan.tier == 'PREMIUM'
+                                  ? '⭐'
+                                  : '🌱',
                           name: plan.name,
                           amount: plan.amountLabel(yearly: _yearly),
                           period: plan.periodLabel(yearly: _yearly),

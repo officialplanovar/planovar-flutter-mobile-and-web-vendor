@@ -2824,6 +2824,11 @@ class _SubscriptionPlanScreenState extends State<SubscriptionPlanScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 18),
       child: PlanCard(
+        icon: plan.tier == 'GOLD'
+            ? '👑'
+            : plan.tier == 'PREMIUM'
+                ? '⭐'
+                : '🌱',
         name: plan.name,
         amount: plan.amountLabel(yearly: _yearly),
         period: plan.periodLabel(yearly: _yearly),
