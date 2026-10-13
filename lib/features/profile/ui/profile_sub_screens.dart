@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/api/api_error.dart';
+import 'package:country_picker/country_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -230,6 +231,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   List<String> _selectedTags = [];
   List<String> _selectedEventTypes = [];
 
+  // Business location — matches the onboarding `location` shape: { country, city }.
+  String? _country;
+  final _cityCtrl = TextEditingController();
+
   @override
   void initState() {
     super.initState();
@@ -262,6 +267,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         _selectedEventTypes = List<String>.from(v.eventTypes);
         _logoUrl = v.logoUrl;
         _coverUrl = v.coverUrl;
+        final loc = v.location;
+        if (loc != null) {
+          final country = loc['country']?.toString();
+          final city = loc['city']?.toString();
+          if (country != null && country.isNotEmpty) _country = country;
+          if (city != null && city.isNotEmpty) _cityCtrl.text = city;
+        }
       });
     }).catchError((_) {});
     // Category tags — the real list from the backend.
@@ -319,6 +331,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     _phoneCtrl.dispose();
     _businessNameCtrl.dispose();
     _descCtrl.dispose();
+    _cityCtrl.dispose();
     super.dispose();
   }
 
@@ -397,6 +410,25 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             },
           );
         }).toList(),
+      ),
+    );
+  }
+
+  /// Business-location country picker — reuses `country_picker` exactly as the
+  /// onboarding location step does.
+  void _showBusinessCountryPicker() {
+    showCountryPicker(
+      context: context,
+      showPhoneCode: false,
+      onSelect: (country) => setState(() => _country = country.name),
+      countryListTheme: CountryListThemeData(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        backgroundColor: context.c.surface,
+        textStyle:
+            GoogleFonts.urbanist(fontSize: 15, color: context.c.textPrimary),
+        searchTextStyle:
+            GoogleFonts.urbanist(fontSize: 15, color: context.c.textPrimary),
+        bottomSheetHeight: MediaQuery.of(context).size.height * 0.7,
       ),
     );
   }
@@ -783,6 +815,43 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             decoration: _filledDecoration(context, hint: t.psBusinessDescHint),
           ),
           const SizedBox(height: 16),
+          _fieldLabel(context, t.setupLocationTitle),
+          GestureDetector(
+            onTap: _showBusinessCountryPicker,
+            child: Container(
+              height: 52,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                color: context.c.background,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _country ?? t.selectCountry,
+                      style: GoogleFonts.urbanist(
+                        fontSize: 14,
+                        color: _country == null
+                            ? context.c.textHint
+                            : context.c.textPrimary,
+                      ),
+                    ),
+                  ),
+                  Icon(Icons.keyboard_arrow_down_rounded,
+                      color: context.c.textHint),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _cityCtrl,
+            style: GoogleFonts.urbanist(fontSize: 14, color: context.c.textPrimary),
+            textInputAction: TextInputAction.done,
+            decoration: _filledDecoration(context, hint: t.selectYourCity),
+          ),
+          const SizedBox(height: 16),
           _fieldLabel(context, t.psCategoryTags),
           Wrap(
             spacing: 8,
@@ -890,6 +959,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             label: t.psUpdateDetails,
             onTap: () {
               final name = _businessNameCtrl.text.trim();
+              final city = _cityCtrl.text.trim();
+              // Only send location when the user actually set a country/city —
+              // never overwrite the stored value with an empty object. Shape
+              // matches onboarding: { country, city }.
+              final location = <String, dynamic>{
+                if (_country != null && _country!.isNotEmpty) 'country': _country,
+                if (city.isNotEmpty) 'city': city,
+              };
               _save({
                 if (name.length >= 2) 'businessName': name,
                 'description': _descCtrl.text.trim(),
@@ -897,6 +974,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 'eventTypes': _selectedEventTypes,
                 if (_logoUrl != null) 'logoUrl': _logoUrl,
                 if (_coverUrl != null) 'coverUrl': _coverUrl,
+                if (location.isNotEmpty) 'location': location,
               });
             },
           ),

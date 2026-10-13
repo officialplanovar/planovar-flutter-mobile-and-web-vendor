@@ -204,7 +204,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
         elevation: 0,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_rounded, color: context.c.textPrimary),
-          onPressed: () => context.pop(),
+          // Register is reached via context.go (replaces the stack), so there's
+          // nothing to pop — fall back to the login screen.
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.login),
         ),
       ),
       body: SingleChildScrollView(
