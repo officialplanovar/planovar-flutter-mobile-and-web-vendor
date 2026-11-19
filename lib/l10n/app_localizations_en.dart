@@ -928,14 +928,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get policyFlexibleDesc =>
-      'Full refund if the client cancels up to 24 hours before the event.';
+      'Full refund if cancelled within the vendor\'s specified cancellation window.';
 
   @override
   String get policyModerateDesc =>
-      '50% refund if cancelled at least 7 days before the event; none after.';
+      'Partial refund depending on the cancellation notice provided.';
 
   @override
-  String get policyStrictDesc => 'No refund once the booking is confirmed.';
+  String get policyStrictDesc =>
+      'Limited or no refunds after booking confirmation, as specified by the vendor.';
 
   @override
   String get asCategoryInfo =>
@@ -975,6 +976,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get asCancellationPolicyInfo =>
       'How refunds work if a client cancels. Choose the level that best fits your business.';
+
+  @override
+  String get asCancellationPolicyDisclaimer =>
+      'Cancellation and refund terms are set by you, the vendor. You\'re responsible for your policy — deadlines, refund eligibility and rescheduling conditions. Planovar does not independently determine or guarantee refunds. Choose the option that best fits your business:';
 
   @override
   String get asTitle => 'Add a Service';

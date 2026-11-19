@@ -1807,19 +1807,19 @@ abstract class AppLocalizations {
   /// No description provided for @policyFlexibleDesc.
   ///
   /// In en, this message translates to:
-  /// **'Full refund if the client cancels up to 24 hours before the event.'**
+  /// **'Full refund if cancelled within the vendor\'s specified cancellation window.'**
   String get policyFlexibleDesc;
 
   /// No description provided for @policyModerateDesc.
   ///
   /// In en, this message translates to:
-  /// **'50% refund if cancelled at least 7 days before the event; none after.'**
+  /// **'Partial refund depending on the cancellation notice provided.'**
   String get policyModerateDesc;
 
   /// No description provided for @policyStrictDesc.
   ///
   /// In en, this message translates to:
-  /// **'No refund once the booking is confirmed.'**
+  /// **'Limited or no refunds after booking confirmation, as specified by the vendor.'**
   String get policyStrictDesc;
 
   /// No description provided for @asCategoryInfo.
@@ -1893,6 +1893,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How refunds work if a client cancels. Choose the level that best fits your business.'**
   String get asCancellationPolicyInfo;
+
+  /// No description provided for @asCancellationPolicyDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancellation and refund terms are set by you, the vendor. You\'re responsible for your policy — deadlines, refund eligibility and rescheduling conditions. Planovar does not independently determine or guarantee refunds. Choose the option that best fits your business:'**
+  String get asCancellationPolicyDisclaimer;
 
   /// No description provided for @asTitle.
   ///

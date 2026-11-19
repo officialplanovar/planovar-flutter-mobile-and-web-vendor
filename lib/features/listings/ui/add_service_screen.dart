@@ -405,13 +405,24 @@ class _AddServiceScreenState extends State<AddServiceScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                 child: Text(
                   AppLocalizations.of(context).asCancellationPolicy,
                   style: GoogleFonts.urbanist(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: context.c.textPrimary,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                child: Text(
+                  AppLocalizations.of(context).asCancellationPolicyDisclaimer,
+                  style: GoogleFonts.urbanist(
+                    fontSize: 12,
+                    color: context.c.textSecondary,
+                    height: 1.4,
                   ),
                 ),
               ),

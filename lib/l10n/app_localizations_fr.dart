@@ -943,15 +943,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get policyFlexibleDesc =>
-      'Remboursement intégral si le client annule jusqu\'à 24 heures avant l\'événement.';
+      'Remboursement intégral en cas d\'annulation dans le délai d\'annulation précisé par le prestataire.';
 
   @override
   String get policyModerateDesc =>
-      'Remboursement de 50 % si annulé au moins 7 jours avant l\'événement ; aucun après.';
+      'Remboursement partiel selon le préavis d\'annulation fourni.';
 
   @override
   String get policyStrictDesc =>
-      'Aucun remboursement une fois la réservation confirmée.';
+      'Remboursement limité ou nul après confirmation de la réservation, selon les conditions du prestataire.';
 
   @override
   String get asCategoryInfo =>
@@ -991,6 +991,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get asCancellationPolicyInfo =>
       'Comment fonctionnent les remboursements si un client annule. Choisissez le niveau qui convient le mieux à votre entreprise.';
+
+  @override
+  String get asCancellationPolicyDisclaimer =>
+      'Les conditions d\'annulation et de remboursement sont fixées par vous, le prestataire. Vous êtes responsable de votre politique : délais, éligibilité au remboursement et conditions de report. Planovar ne détermine ni ne garantit les remboursements de façon indépendante. Choisissez l\'option qui convient le mieux à votre entreprise :';
 
   @override
   String get asTitle => 'Ajouter un service';

@@ -937,14 +937,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get policyFlexibleDesc =>
-      'Reembolso completo si el cliente cancela hasta 24 horas antes del evento.';
+      'Reembolso completo si se cancela dentro del plazo de cancelación indicado por el proveedor.';
 
   @override
   String get policyModerateDesc =>
-      '50 % de reembolso si se cancela al menos 7 días antes del evento; ninguno después.';
+      'Reembolso parcial según el aviso de cancelación proporcionado.';
 
   @override
-  String get policyStrictDesc => 'Sin reembolso una vez confirmada la reserva.';
+  String get policyStrictDesc =>
+      'Reembolso limitado o nulo tras confirmar la reserva, según lo indique el proveedor.';
 
   @override
   String get asCategoryInfo =>
@@ -984,6 +985,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get asCancellationPolicyInfo =>
       'Cómo funcionan los reembolsos si un cliente cancela. Elige el nivel que mejor se adapte a tu negocio.';
+
+  @override
+  String get asCancellationPolicyDisclaimer =>
+      'Las condiciones de cancelación y reembolso las estableces tú, el proveedor. Eres responsable de tu política: plazos, elegibilidad de reembolso y condiciones de reprogramación. Planovar no determina ni garantiza reembolsos de forma independiente. Elige la opción que mejor se adapte a tu negocio:';
 
   @override
   String get asTitle => 'Añadir un servicio';
