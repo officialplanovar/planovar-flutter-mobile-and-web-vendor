@@ -2,7 +2,7 @@ name: planovar_vendor
 description: "Planovar Vendor — the vendor-side app for the Planovar event marketplace."
 publish_to: 'none'
 
-version: 1.0.10+10
+version: 1.0.11+11
 
 environment:
   sdk: ^3.11.5

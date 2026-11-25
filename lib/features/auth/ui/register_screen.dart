@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../core/api/api_error.dart';
+import '../../../core/constants/app_constants.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -37,6 +40,24 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _agreed = false;
   String _dialCode = '';
   String _flag = '';
+
+  // Tap handlers for the inline Terms / Privacy links in the consent text.
+  late final TapGestureRecognizer _termsTap = TapGestureRecognizer()
+    ..onTap = () => _openUrl(AppConstants.termsUrl);
+  late final TapGestureRecognizer _privacyTap = TapGestureRecognizer()
+    ..onTap = () => _openUrl(AppConstants.privacyUrl);
+
+  Future<void> _openUrl(String url) async {
+    final opened = await launchUrl(
+      Uri.parse(url),
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not open $url')),
+      );
+    }
+  }
 
   void _showDialCodeSheet() {
     showModalBottomSheet(
@@ -123,6 +144,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _emailCtrl.dispose();
     _phoneCtrl.dispose();
     _passwordCtrl.dispose();
+    _termsTap.dispose();
+    _privacyTap.dispose();
     super.dispose();
   }
 
@@ -429,6 +452,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         TextSpan(text: t.registerAgreePrefix),
                         TextSpan(
                           text: t.termsAndConditions,
+                          recognizer: _termsTap,
                           style: GoogleFonts.urbanist(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -439,6 +463,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         TextSpan(text: t.registerAgreeAnd),
                         TextSpan(
                           text: t.privacyPolicy,
+                          recognizer: _privacyTap,
                           style: GoogleFonts.urbanist(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,

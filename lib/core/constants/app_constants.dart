@@ -28,6 +28,10 @@ class AppConstants {
     defaultValue: 'planovarvendor',
   );
 
+  /// Public legal documents — linked from sign-up consent and settings.
+  static const String termsUrl = 'https://planovar.com/terms';
+  static const String privacyUrl = 'https://planovar.com/privacy';
+
   // Subscription plan identifiers
   static const String planBasic = 'basic';
   static const String planFeatured = 'featured';

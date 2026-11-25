@@ -2119,7 +2119,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get termsRowTitle => 'Conditions générales';
 
   @override
-  String get termsLastUpdated => 'Dernière mise à jour le 17 avril 2025';
+  String get termsLastUpdated => 'Consulter nos Conditions d\'utilisation';
 
   @override
   String get termsPrivacyPolicy => 'Politique de confidentialité';

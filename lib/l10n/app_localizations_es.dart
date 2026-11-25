@@ -2108,7 +2108,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get termsRowTitle => 'Términos y condiciones';
 
   @override
-  String get termsLastUpdated => 'Última actualización: 17 de abril de 2025';
+  String get termsLastUpdated => 'Consulta nuestros Términos del servicio';
 
   @override
   String get termsPrivacyPolicy => 'Política de privacidad';

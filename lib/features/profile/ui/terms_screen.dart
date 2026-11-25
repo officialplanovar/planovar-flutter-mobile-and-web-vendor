@@ -1,8 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../l10n/app_localizations.dart';
+
+/// Opens a public legal document in the external browser.
+Future<void> _openLegal(BuildContext context, String url) async {
+  final opened = await launchUrl(
+    Uri.parse(url),
+    mode: LaunchMode.externalApplication,
+  );
+  if (!opened && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Could not open $url')),
+    );
+  }
+}
 
 // ─── Gradient AppBar helper ───────────────────────────────────────────────────
 
@@ -148,14 +163,14 @@ class TermsAndConditionsScreen extends StatelessWidget {
                     icon: Icons.article_outlined,
                     title: t.termsRowTitle,
                     subtitle: t.termsLastUpdated,
-                    onTap: () => context.push('/profile/terms/use'),
+                    onTap: () => _openLegal(context, AppConstants.termsUrl),
                   ),
                   const SizedBox(height: 12),
                   _TermsRow(
                     icon: Icons.description_outlined,
                     title: t.termsPrivacyPolicy,
                     subtitle: t.termsPrivacySubtitle,
-                    onTap: () => context.push('/profile/terms/privacy'),
+                    onTap: () => _openLegal(context, AppConstants.privacyUrl),
                   ),
                 ],
               ),
@@ -167,120 +182,6 @@ class TermsAndConditionsScreen extends StatelessWidget {
   }
 }
 
-// ─── Lorem ipsum body ─────────────────────────────────────────────────────────
-
-const _loremParagraph =
-    'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. '
-    'Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis '
-    'ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam '
-    'quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna '
-    'interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum '
-    'sit amet.';
-
-// ─── TermsOfUseScreen ─────────────────────────────────────────────────────────
-
-class TermsOfUseScreen extends StatelessWidget {
-  const TermsOfUseScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.c.surface,
-      body: Column(
-        children: [
-          _buildGradientAppBar(context, title: AppLocalizations.of(context).termsOfUse),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _loremParagraph,
-                    style: GoogleFonts.urbanist(
-                      fontSize: 14,
-                      color: context.c.textPrimary,
-                      height: 1.7,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _loremParagraph,
-                    style: GoogleFonts.urbanist(
-                      fontSize: 14,
-                      color: context.c.textPrimary,
-                      height: 1.7,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _loremParagraph,
-                    style: GoogleFonts.urbanist(
-                      fontSize: 14,
-                      color: context.c.textPrimary,
-                      height: 1.7,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ─── PrivacyPolicyScreen ──────────────────────────────────────────────────────
-
-class PrivacyPolicyScreen extends StatelessWidget {
-  const PrivacyPolicyScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.c.surface,
-      body: Column(
-        children: [
-          _buildGradientAppBar(context, title: AppLocalizations.of(context).termsPrivacyPolicy),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _loremParagraph,
-                    style: GoogleFonts.urbanist(
-                      fontSize: 14,
-                      color: context.c.textPrimary,
-                      height: 1.7,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _loremParagraph,
-                    style: GoogleFonts.urbanist(
-                      fontSize: 14,
-                      color: context.c.textPrimary,
-                      height: 1.7,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _loremParagraph,
-                    style: GoogleFonts.urbanist(
-                      fontSize: 14,
-                      color: context.c.textPrimary,
-                      height: 1.7,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
+// The Terms of Use and Privacy Policy are served from planovar.com and opened in
+// the external browser (see _openLegal above), so there are no in-app document
+// screens to maintain here.

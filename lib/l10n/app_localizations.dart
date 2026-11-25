@@ -3955,7 +3955,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsLastUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Last updated 17th April 2025'**
+  /// **'View our Terms of Service'**
   String get termsLastUpdated;
 
   /// No description provided for @termsPrivacyPolicy.

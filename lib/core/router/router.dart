@@ -357,14 +357,6 @@ GoRouter createRouter() {
         path: AppRoutes.termsAndConditions,
         builder: (_, __) => const TermsAndConditionsScreen(),
       ),
-      GoRoute(
-        path: '/profile/terms/use',
-        builder: (_, __) => const TermsOfUseScreen(),
-      ),
-      GoRoute(
-        path: '/profile/terms/privacy',
-        builder: (_, __) => const PrivacyPolicyScreen(),
-      ),
 
       // ─── Profile — Change Password ────────────────────────────────────────
       GoRoute(
