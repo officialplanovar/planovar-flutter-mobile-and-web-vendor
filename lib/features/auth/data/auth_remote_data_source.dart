@@ -86,16 +86,24 @@ class AuthRemoteDataSource {
     return data['twoFactorEnabled'] == true;
   }
 
-  /// Starts the Google OAuth flow via a top-level navigation to the API's
-  /// /oauth/start (NOT an XHR) so Better Auth's OAuth state cookie is set
-  /// first-party — otherwise the callback fails with state_mismatch. After
-  /// consent, the token relay returns to `redirect` with a bearer token: the
-  /// web app origin, or the vendor app's deep link on native.
-  Future<void> signInWithGoogle() async {
+  /// Starts the Google OAuth flow (redirects the browser to Google).
+  Future<void> signInWithGoogle() => _startOAuth('google');
+
+  /// Starts the Sign in with Apple flow (redirects the browser to Apple).
+  Future<void> signInWithApple() => _startOAuth('apple');
+
+  /// Launches a social sign-in via the API's web-relay flow.
+  ///
+  /// Initiated as a top-level navigation to /oauth/start (NOT an XHR) so Better
+  /// Auth's OAuth state cookie is set first-party — otherwise the callback fails
+  /// with state_mismatch. After consent, the token relay returns to [redirect]
+  /// with a bearer token: the web app origin, or the vendor app's deep link on
+  /// native.
+  Future<void> _startOAuth(String provider) async {
     final appTarget =
         kIsWeb ? Uri.base.origin : '${AppConstants.oauthScheme}://auth';
     final startUrl =
-        '${AppConstants.apiBaseUrl}/oauth/start?intent=vendor&redirect=${Uri.encodeComponent(appTarget)}';
+        '${AppConstants.apiBaseUrl}/oauth/start?provider=$provider&intent=vendor&redirect=${Uri.encodeComponent(appTarget)}';
     await launchUrl(
       Uri.parse(startUrl),
       mode: LaunchMode.platformDefault,

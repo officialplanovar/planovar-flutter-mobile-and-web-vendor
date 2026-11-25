@@ -47,6 +47,9 @@ class AuthRepository {
   /// Launches the Google OAuth flow (redirects the browser to Google).
   Future<void> signInWithGoogle() => _remote.signInWithGoogle();
 
+  /// Launches the Sign in with Apple flow (redirects the browser to Apple).
+  Future<void> signInWithApple() => _remote.signInWithApple();
+
   Future<void> changePassword({
     required String currentPassword,
     required String newPassword,

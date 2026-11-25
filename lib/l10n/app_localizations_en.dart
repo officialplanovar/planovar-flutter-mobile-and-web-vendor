@@ -193,6 +193,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueWithGoogle => 'Continue with Google';
 
   @override
+  String get continueWithApple => 'Continue with Apple';
+
+  @override
   String get alreadyHaveAccount => 'Already have an account? ';
 
   @override

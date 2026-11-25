@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -209,6 +211,54 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Future<void> _googleSignIn(BuildContext context) async {
     try {
       await AuthRepository().signInWithGoogle();
+    } catch (e) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(humanizeError(e))),
+      );
+    }
+  }
+
+  /// Apple requires Sign in with Apple wherever other third-party sign-in is
+  /// offered on its platforms (App Store Guideline 4.8).
+  bool get _showAppleSignIn =>
+      !kIsWeb && (Platform.isIOS || Platform.isMacOS);
+
+  Widget _buildAppleButton(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: () => _appleSignIn(context),
+        child: Container(
+          height: 52,
+          decoration: BoxDecoration(
+            color: Colors.black,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.apple, color: Colors.white, size: 22),
+              const SizedBox(width: 10),
+              Text(
+                t.continueWithApple,
+                style: GoogleFonts.urbanist(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _appleSignIn(BuildContext context) async {
+    try {
+      await AuthRepository().signInWithApple();
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -535,9 +585,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
             const SizedBox(height: 20),
 
             _buildDivider(context),
+
             const SizedBox(height: 20),
 
             _buildGoogleButton(context),
+            if (_showAppleSignIn) ...[
+              const SizedBox(height: 14),
+              _buildAppleButton(context),
+            ],
             const SizedBox(height: 28),
 
             // Sign in link — Wrap so it never overflows on narrow screens.
