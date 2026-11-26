@@ -2225,6 +2225,46 @@ class AppLocalizationsEs extends AppLocalizations {
   String get supportFaqQ10 => '¿Cómo contacto con un cliente?';
 
   @override
+  String get supportFaqA1 =>
+      'Abre la pestaña Anuncios y toca el botón +. Añade un título, una descripción, fotos, precios y los tipos de evento que ofreces, y publica. Puedes editar o despublicar un anuncio en cualquier momento. La cantidad de anuncios activos permitidos depende de tu plan de suscripción.';
+
+  @override
+  String get supportFaqA2 =>
+      'Cada solicitud de reserva aparece en la pestaña Reservas. Abre una solicitud para revisar los detalles del evento y luego acéptala o recházala. Una vez aceptada, puedes enviar mensajes al cliente, mandar presupuestos y seguir la reserva hasta completarla.';
+
+  @override
+  String get supportFaqA3 =>
+      'Los pagos por tus servicios se gestionan directamente entre tú y el cliente, fuera de la plataforma. Planovar no procesa los pagos de los clientes ni retiene tu dinero: acuerdas las condiciones con el cliente y cobras con el método que prefieras.';
+
+  @override
+  String get supportFaqA4 =>
+      'Como los pagos de los clientes se gestionan directamente entre tú y el cliente, no hay un monedero dentro de la app desde el que retirar. Recibes el pago directamente del cliente por el método que ambos acordéis.';
+
+  @override
+  String get supportFaqA5 =>
+      'Planovar cobra un 0 % de comisión sobre tus reservas: te quedas con todo lo que te pagan tus clientes. El único cargo es tu suscripción opcional de Planovar, que desbloquea más anuncios y funciones premium. Recibir solicitudes siempre es gratis.';
+
+  @override
+  String get supportFaqA6 =>
+      'Ve a Perfil → Verificación y sube un documento de identidad oficial con foto, además de un documento de registro de empresa si operas como negocio registrado. Nuestro equipo revisa tus documentos manualmente y actualiza tu estado, normalmente en unos días hábiles.';
+
+  @override
+  String get supportFaqA7 =>
+      'Sí. Abre la reserva en la pestaña Reservas y elige Cancelar. Avisa al cliente lo antes posible: las cancelaciones frecuentes o de última hora pueden afectar tu valoración y tu posición en la plataforma.';
+
+  @override
+  String get supportFaqA8 =>
+      'Una vez finalizado un evento, el cliente puede dejar una valoración con estrellas y una reseña escrita en tu perfil. Las reseñas están vinculadas a reservas reales, y puedes responder públicamente a cada una una vez para agradecer al cliente o atender sus comentarios.';
+
+  @override
+  String get supportFaqA9 =>
+      'Ve a Perfil → Suscripción para comparar los planes Premium y Gold y mejorar tu plan. Puedes pagar mensual o anualmente, y los nuevos proveedores tienen un mes de prueba gratis. En el móvil, el cobro se realiza a través de App Store o Google Play; en la web, mediante nuestro pago seguro con tarjeta.';
+
+  @override
+  String get supportFaqA10 =>
+      'Cuando un cliente tiene una solicitud o reserva activa contigo, ábrela y toca el icono de mensaje para iniciar un chat, o empieza una llamada de voz desde la conversación. El contacto directo se habilita cuando existe una reserva o solicitud, para mantener los mensajes vinculados a peticiones reales.';
+
+  @override
   String supportQuestionN(int number) {
     return 'Pregunta $number';
   }

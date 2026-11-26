@@ -2235,6 +2235,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get supportFaqQ10 => 'Comment contacter un client ?';
 
   @override
+  String get supportFaqA1 =>
+      'Ouvrez l\'onglet Annonces et appuyez sur le bouton +. Ajoutez un titre, une description, des photos, vos tarifs et les types d\'événements que vous proposez, puis publiez. Vous pouvez modifier ou dépublier une annonce à tout moment. Le nombre d\'annonces actives autorisées dépend de votre forfait d\'abonnement.';
+
+  @override
+  String get supportFaqA2 =>
+      'Chaque demande de réservation apparaît dans l\'onglet Réservations. Ouvrez une demande pour consulter les détails de l\'événement, puis acceptez-la ou refusez-la. Une fois acceptée, vous pouvez envoyer des messages au client, proposer des devis et suivre la réservation jusqu\'à son terme.';
+
+  @override
+  String get supportFaqA3 =>
+      'Les paiements de vos services sont réglés directement entre vous et le client, hors de la plateforme. Planovar ne traite pas les paiements des clients et ne conserve pas votre argent : vous convenez des conditions avec le client et encaissez par le moyen de votre choix.';
+
+  @override
+  String get supportFaqA4 =>
+      'Comme les paiements des clients sont gérés directement entre vous et le client, il n\'y a pas de portefeuille dans l\'application à partir duquel effectuer un retrait. Vous recevez le paiement directement du client, par le moyen que vous convenez tous les deux.';
+
+  @override
+  String get supportFaqA5 =>
+      'Planovar prélève 0 % de commission sur vos réservations : vous conservez tout ce que vos clients vous paient. Le seul frais est votre abonnement Planovar facultatif, qui débloque davantage d\'annonces et des fonctionnalités premium. Recevoir des demandes est toujours gratuit.';
+
+  @override
+  String get supportFaqA6 =>
+      'Allez dans Profil → Vérification et téléversez une pièce d\'identité officielle avec photo, ainsi qu\'un document d\'immatriculation d\'entreprise si vous exercez en tant qu\'entreprise enregistrée. Notre équipe examine vos documents manuellement et met à jour votre statut, généralement sous quelques jours ouvrés.';
+
+  @override
+  String get supportFaqA7 =>
+      'Oui. Ouvrez la réservation dans l\'onglet Réservations et choisissez Annuler. Prévenez le client le plus tôt possible : des annulations fréquentes ou de dernière minute peuvent nuire à votre note et à votre position sur la plateforme.';
+
+  @override
+  String get supportFaqA8 =>
+      'Une fois un événement terminé, le client peut laisser une note en étoiles et un avis écrit sur votre profil. Les avis sont liés à de vraies réservations, et vous pouvez répondre publiquement à chacun une fois pour remercier les clients ou réagir à leurs commentaires.';
+
+  @override
+  String get supportFaqA9 =>
+      'Allez dans Profil → Abonnement pour comparer les forfaits Premium et Gold et passer à un forfait supérieur. Vous pouvez payer au mois ou à l\'année, et les nouveaux prestataires bénéficient d\'un mois d\'essai gratuit. Sur mobile, la facturation passe par l\'App Store ou Google Play ; sur le web, par notre paiement sécurisé par carte.';
+
+  @override
+  String get supportFaqA10 =>
+      'Dès qu\'un client a une demande ou une réservation active avec vous, ouvrez-la et appuyez sur l\'icône de message pour démarrer une discussion, ou lancez un appel vocal depuis la conversation. Le contact direct devient disponible une fois qu\'une réservation ou une demande existe, afin que les messages restent liés à de vraies demandes.';
+
+  @override
   String supportQuestionN(int number) {
     return 'Question $number';
   }

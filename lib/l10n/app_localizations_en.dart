@@ -2205,6 +2205,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportFaqQ10 => 'How do I contact a client?';
 
   @override
+  String get supportFaqA1 =>
+      'Open the Listings tab and tap the + button. Add a title, description, photos, pricing and the event types you serve, then publish. You can edit or unpublish a listing at any time. How many active listings you can have depends on your subscription plan.';
+
+  @override
+  String get supportFaqA2 =>
+      'Every booking request appears in the Bookings tab. Open a request to review the event details, then accept or decline it. Once accepted, you can message the client, send quotes and track the booking through to completion.';
+
+  @override
+  String get supportFaqA3 =>
+      'Payments for your services are arranged directly between you and the client, off-platform. Planovar does not process client payments or hold your money — you agree the terms with the client and collect payment using your own preferred method.';
+
+  @override
+  String get supportFaqA4 =>
+      'Because client payments are handled directly between you and the client, there is no in-app wallet to withdraw from. You receive payment straight from the client through whatever method you both agree on.';
+
+  @override
+  String get supportFaqA5 =>
+      'Planovar takes 0% commission on your bookings — you keep everything your clients pay you. The only charge is your optional Planovar subscription, which unlocks more listings and premium features. Receiving enquiries is always free.';
+
+  @override
+  String get supportFaqA6 =>
+      'Go to Profile → Verification and upload a government-issued photo ID, plus a business registration document if you operate as a registered business. Our team reviews your documents manually and updates your status, usually within a few business days.';
+
+  @override
+  String get supportFaqA7 =>
+      'Yes. Open the booking in the Bookings tab and choose Cancel. Tell the client as early as you can — frequent or last-minute cancellations can affect your rating and standing on the platform.';
+
+  @override
+  String get supportFaqA8 =>
+      'After an event is completed, the client can leave a star rating and written review on your profile. Reviews are tied to real bookings, and you can publicly respond to each one once to thank clients or address feedback.';
+
+  @override
+  String get supportFaqA9 =>
+      'Go to Profile → Subscription to compare the Premium and Gold plans and upgrade. You can pay monthly or yearly, and new vendors get a one-month free trial. On mobile, billing goes through the App Store or Google Play; on the web, through our secure card checkout.';
+
+  @override
+  String get supportFaqA10 =>
+      'Once a client has an active enquiry or booking with you, open it and tap the message icon to start a chat, or start a voice call from the conversation. Direct contact becomes available after a booking or enquiry exists, keeping messages tied to real requests.';
+
+  @override
   String supportQuestionN(int number) {
     return 'Question $number';
   }

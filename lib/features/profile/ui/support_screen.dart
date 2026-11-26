@@ -27,6 +27,22 @@ List<String> _faqQuestions(BuildContext context) {
   ];
 }
 
+List<String> _faqAnswers(BuildContext context) {
+  final t = AppLocalizations.of(context);
+  return [
+    t.supportFaqA1,
+    t.supportFaqA2,
+    t.supportFaqA3,
+    t.supportFaqA4,
+    t.supportFaqA5,
+    t.supportFaqA6,
+    t.supportFaqA7,
+    t.supportFaqA8,
+    t.supportFaqA9,
+    t.supportFaqA10,
+  ];
+}
+
 // ─── Gradient AppBar helper ───────────────────────────────────────────────────
 
 Widget _buildGradientAppBar(
@@ -498,8 +514,11 @@ class FaqDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const lorem =
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur, ultrices mauris. Maecenas vitae mattis tellus. Nullam quis imperdiet augue. Vestibulum auctor ornare leo, non suscipit magna interdum eu. Curabitur pellentesque nibh nibh, at maximus ante fermentum sit amet.';
+    final questions = _faqQuestions(context);
+    final answers = _faqAnswers(context);
+    final safeIndex = (index >= 0 && index < questions.length) ? index : 0;
+    final question = questions[safeIndex];
+    final answer = answers[safeIndex];
 
     return Scaffold(
       backgroundColor: context.c.surface,
@@ -507,7 +526,7 @@ class FaqDetailScreen extends StatelessWidget {
         children: [
           _buildGradientAppBar(
             context,
-            title: AppLocalizations.of(context).supportQuestionN(index + 1),
+            title: AppLocalizations.of(context).supportQuestionN(safeIndex + 1),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -516,25 +535,17 @@ class FaqDetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    lorem,
+                    question,
                     style: GoogleFonts.urbanist(
-                      fontSize: 14,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
                       color: context.c.textPrimary,
-                      height: 1.6,
+                      height: 1.4,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   Text(
-                    lorem,
-                    style: GoogleFonts.urbanist(
-                      fontSize: 14,
-                      color: context.c.textPrimary,
-                      height: 1.6,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    lorem,
+                    answer,
                     style: GoogleFonts.urbanist(
                       fontSize: 14,
                       color: context.c.textPrimary,
